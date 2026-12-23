@@ -1,0 +1,112 @@
+
+<section id="lab" class="page workspace" hidden>
+
+    <h1>Experiment with nature.</h1>
+
+    <p>Adjust environmental conditions and discover how our AI model predicts bioelectricity generation.</p>
+
+    <div class="lab-layout">
+
+        <article class="lab-controls">
+
+            <h2><i data-lucide="sliders-horizontal"></i> Environmental conditions</h2>
+
+            <form id="lab-form">
+
+                <div class="lab-control">
+                    <label for="lab-temp">Temperature</label>
+                    <strong id="lab-temp-value">28°C</strong>
+
+                    <input type="range" id="lab-temp"
+                           min="0" max="50" value="28">
+                    <div class="range-labels">
+                        <span>0°C</span>
+                        <span>50°C</span>
+                    </div>
+                </div>
+
+                <div class="lab-control">
+                    <label for="lab-humidity">Humidity</label>
+                    <strong id="lab-humidity-value">65%</strong>
+
+                    <input type="range" id="lab-humidity"
+                           min="0" max="100" value="65">
+                    <div class="range-labels">
+                        <span>0%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <div class="lab-control">
+                    <label for="lab-soil">Soil moisture</label>
+                    <strong id="lab-soil-value">72%</strong>
+
+                    <input type="range" id="lab-soil"
+                           min="0" max="100" value="72">
+                    <div class="range-labels">
+                        <span>0%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <h3>Try a reference scenario</h3>
+
+                <div class="lab-presets">
+
+                    <button type="button" data-temp="40"
+                            data-humidity="28" data-soil="22">
+                        ☀ Dry
+                    </button>
+
+                    <button type="button" data-temp="28"
+                            data-humidity="64" data-soil="68">
+                        🌿 Moderate
+                    </button>
+
+                    <button type="button" data-temp="27"
+                            data-humidity="73" data-soil="78">
+                        💧 Moist
+                    </button>
+
+                </div>
+
+                <button type="submit" id="lab-predict" class="lab-button">
+                    Predict voltage
+                </button>
+
+            </form>
+
+        </article>
+
+        <article class="lab-result">
+
+            <i data-lucide="zap"></i>
+
+            <h2>AI predicted voltage</h2>
+
+            <div id="lab-voltage" class="lab-voltage">— V</div>
+
+            <p id="lab-status" role="status">
+                Adjust the sliders and predict voltage.
+            </p>
+
+            <div class="lab-details">
+
+                <p><b>Model:</b> Random Forest Regression</p>
+
+                <p id="lab-run-values">No scenario tested yet.</p>
+
+                <p id="lab-previous">Previous prediction: —</p>
+
+            </div>
+
+            <p class="lab-note">
+                This is a model-based experiment using synthetic
+                training data, not a live voltage measurement.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>

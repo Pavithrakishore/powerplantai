@@ -1,0 +1,144 @@
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.lab-controls {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 28px;
+}
+
+.lab-controls h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.lab-control {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.lab-control label {
+    font-weight: 600;
+}
+
+.lab-control strong {
+    font-size: 20px;
+    letter-spacing: 0;
+    color: #527044;
+}
+
+.lab-control input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: #648858;
+    cursor: pointer;
+}
+
+.range-labels {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    color: #788373;
+    font-size: 12px;
+}
+
+.lab-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.lab-presets button {
+    border: 1px solid #d9e3d2;
+    background: #f2f6ef;
+    color: #344b30;
+    border-radius: 30px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.lab-presets button:hover {
+    background: #dce9d4;
+}
+
+.lab-button {
+    width: 100%;
+    border: none;
+    border-radius: 40px;
+    background: #304b32;
+    color: white;
+    padding: 16px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.lab-button:hover {
+    background: #456546;
+}
+
+.lab-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.lab-result {
+    padding: 40px;
+    border-radius: 28px;
+    background: linear-gradient(
+        145deg,
+        #e7efdc,
+        #c6d9bc
+    );
+    text-align: center;
+}
+
+.lab-result > svg {
+    width: 50px;
+    height: 50px;
+    color: #426b3e;
+}
+
+.lab-voltage {
+    font-size: clamp(45px, 7vw, 90px);
+    font-weight: 600;
+    letter-spacing: -4px;
+    color: #263f2a;
+    margin: 25px 0;
+}
+
+.lab-details {
+    background: #ffffff80;
+    padding: 18px;
+    border-radius: 20px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.lab-note {
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+    .lab-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-controls,
+    .lab-result {
+        padding: 24px;
+    }
+}

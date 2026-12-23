@@ -4,6 +4,7 @@ from prediction_model import predict_voltage, check_range
 from arduino_reader import convert_soil_moisture
 from ai_model import get_recommendations
 from analytics import analyze_environment
+from simulation import simulation
 from pathlib import Path
 from datetime import datetime
 from threading import Lock
@@ -15,6 +16,8 @@ import math
 import time
 
 app = Flask(__name__)
+
+app.register_blueprint(simulation)
 
 API_KEY = os.environ.get("PMFC_API_KEY", "")
 
@@ -91,11 +94,15 @@ def upload():
             and 0 <= humidity <= 100
             and 0 <= soil_raw <= 1023
         ):
-            return jsonify({"error": "Invalid sensor range"}), 400
+            return jsonify({
+                "error": "Invalid sensor range"
+            }), 400
 
     except (KeyError, ValueError, TypeError, OverflowError):
 
-        return jsonify({"error": "Invalid sensor readings"}), 400
+        return jsonify({
+            "error": "Invalid sensor readings"
+        }), 400
 
     soil_moisture = convert_soil_moisture(soil_raw)
 
@@ -108,29 +115,35 @@ def upload():
     now = datetime.now()
 
     data = {
+
         "temperature": temperature,
         "humidity": humidity,
         "soil_raw": soil_raw,
         "soil_moisture": soil_moisture,
         "predicted_voltage": voltage,
+
         "prediction_status": check_range(
             temperature,
             humidity,
             soil_moisture
         ),
+
         "date": now.strftime("%Y-%m-%d"),
         "timestamp": now.strftime("%H:%M:%S"),
         "connected": True,
         "status": "Arduino Connected",
+
         "recommendation": get_recommendations(
             voltage,
             temperature,
             humidity,
             soil_moisture
         ),
+
         "source": "Arduino",
         "model": "Random Forest Regression",
         "training_source": "Synthetic dataset"
+
     }
 
     with lock:
@@ -200,7 +213,10 @@ def download_history():
 
     if LIVE_CSV.exists():
 
-        return send_file(LIVE_CSV, as_attachment=True)
+        return send_file(
+            LIVE_CSV,
+            as_attachment=True
+        )
 
     return "No Arduino readings collected yet.", 404
 

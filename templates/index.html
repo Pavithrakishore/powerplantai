@@ -1,1 +1,249 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power Plant AI</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body><nav><a class="brand" href="#home">✳ Power Plant AI</a><div class="links"><a href="#home"><i data-lucide="house"></i>Home</a><a href="#monitor"><i data-lucide="activity"></i>Monitor</a><a href="#prediction"><i data-lucide="brain-circuit"></i>Intelligence</a><a href="#analytics"><i data-lucide="chart-no-axes-combined"></i>Analytics</a><a href="#archive"><i data-lucide="database"></i>Archive</a></div><a class="pill dark" href="#monitor">Explore ↗</a></nav><main><section id="home" class="page hero"><div class="hero-copy"><small class="tag">NATURE × INTELLIGENCE</small><h1>Nature has power.<br>We make it visible.</h1><p>Discover the hidden energy of living plants through intelligent environmental monitoring.</p><a class="pill" href="#monitor">Explore Dashboard ↗</a></div><div class="footnote">ENERGY IN EVERY ROOT</div></section><section id="monitor" class="page workspace" hidden><small>01 / LIVE MONITOR</small><h1>Life, in real time.</h1><p id="status">Waiting for Arduino connection</p><div class="grid"><article><i data-lucide="thermometer"></i><p>Temperature</p><strong id="temperature">— °C</strong></article><article><i data-lucide="droplets"></i><p>Humidity</p><strong id="humidity">— %</strong></article><article><i data-lucide="sprout"></i><p>Soil moisture</p><strong id="soil">— %</strong></article></div><article><p id="updated">No current reading</p><p>Environmental readings are collected from Arduino. Soil moisture calibration is pending.</p><a href="#prediction">View AI prediction ↗</a></article></section><section id="prediction" class="page workspace" hidden><small>02 / INTELLIGENCE</small><h1>Energy, anticipated.</h1><div class="grid"><article class="feature"><i data-lucide="zap"></i><p>Predicted voltage</p><strong id="voltage">— V</strong><p id="prediction-status">Waiting for readings</p></article><article><i data-lucide="brain-circuit"></i><p>Random Forest Regression</p><strong id="total">20</strong><p>Synthetic training observations</p></article></div><article><h2>Prediction history</h2><canvas id="voltageChart"></canvas></article><article><h2>Environmental insights</h2><p id="recommendation">Waiting for readings</p><p>Predictions are not measured voltage. Experimental validation is pending.</p></article></section><section id="analytics" class="page workspace" hidden><small>03 / ANALYTICS</small><h1>Patterns in nature.</h1><p>Synthetic reference dataset · correlations do not establish causation.</p><div class="grid"><article><p>Maximum</p><strong id="maximum">—</strong></article><article><p>Minimum</p><strong id="minimum">—</strong></article><article><p>Average</p><strong id="average">—</strong></article></div><article><h2>Environmental correlations</h2><p id="correlations"></p><canvas id="correlationChart"></canvas></article><article><h2>Highest voltage conditions</h2><p id="best"></p></article><div class="grid graphs"><article><h2>Humidity</h2><canvas id="humidityChart"></canvas></article><article><h2>Temperature</h2><canvas id="temperatureChart"></canvas></article><article><h2>Soil moisture</h2><canvas id="soilChart"></canvas></article></div></section><section id="archive" class="page workspace" hidden><small>04 / DATA ARCHIVE</small><h1>Every observation matters.</h1><article><h2>Live prediction history</h2><a class="pill dark" href="/download/history">Download CSV ↓</a><div class="table-wrap"><table><thead><tr><th>Time</th><th>Temp °C</th><th>Humidity %</th><th>Soil %</th><th>Predicted V</th></tr></thead><tbody id="live-table"></tbody></table></div></article><article><h2>Training dataset</h2><p>Synthetic reference observations</p><a class="pill dark" href="/download">Download CSV ↓</a><div class="table-wrap"><table><thead><tr><th>ID</th><th>Temp °C</th><th>Humidity %</th><th>Soil %</th><th>Voltage V</th></tr></thead><tbody id="dataset-table"></tbody></table></div></article></section></main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://unpkg.com/lucide@latest"></script><script src="{{ url_for('static',filename='script.js') }}"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Power Plant AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='lab.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="#home">Power Plant AI</a>
+
+    <div class="links">
+        <a href="#home"><i data-lucide="house"></i>Home</a>
+        <a href="#monitor"><i data-lucide="activity"></i>Monitor</a>
+        <a href="#prediction"><i data-lucide="brain-circuit"></i>Intelligence</a>
+        <a href="#analytics"><i data-lucide="chart-no-axes-combined"></i>Analytics</a>
+        <a href="#lab"><i data-lucide="flask-conical"></i>Simulation Lab</a>
+        <a href="#archive"><i data-lucide="database"></i>Archive</a>
+    </div>
+
+    <a class="pill dark" href="#plants">Explore ↗</a>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+
+    <section id="home" class="page hero">
+        <div class="hero-copy">
+            <small class="tag">NATURE × INTELLIGENCE</small>
+            <h1>Nature has power.<br>We make it visible.</h1>
+            <p>Discover the hidden energy of living plants through intelligent environmental monitoring.</p>
+            <a class="pill" href="#plants">Explore ↗</a>
+        </div>
+
+        <div class="footnote">ENERGY IN EVERY ROOT</div>
+    </section>
+
+    <!-- PLANT INFORMATION -->
+
+    {% include 'plants.html' %}
+
+    <!-- MONITOR -->
+
+    <section id="monitor" class="page workspace" hidden>
+
+        <small>01 / LIVE MONITOR</small>
+        <h1>Life, in real time.</h1>
+        <p id="status">Waiting for Arduino connection</p>
+
+        <div class="grid">
+
+            <article>
+                <i data-lucide="thermometer"></i>
+                <p>Temperature</p>
+                <strong id="temperature">— °C</strong>
+            </article>
+
+            <article>
+                <i data-lucide="droplets"></i>
+                <p>Humidity</p>
+                <strong id="humidity">— %</strong>
+            </article>
+
+            <article>
+                <i data-lucide="sprout"></i>
+                <p>Soil moisture</p>
+                <strong id="soil">— %</strong>
+            </article>
+
+        </div>
+
+        <article>
+            <p id="updated">No current reading</p>
+            <p>Environmental readings are collected from Arduino. Soil moisture calibration is pending.</p>
+            <a href="#prediction">View AI prediction ↗</a>
+        </article>
+
+    </section>
+
+    <!-- INTELLIGENCE -->
+
+    <section id="prediction" class="page workspace" hidden>
+
+        <small>02 / INTELLIGENCE</small>
+        <h1>Energy, anticipated.</h1>
+
+        <div class="grid">
+
+            <article class="feature">
+                <i data-lucide="zap"></i>
+                <p>Predicted voltage</p>
+                <strong id="voltage">— V</strong>
+                <p id="prediction-status">Waiting for readings</p>
+            </article>
+
+            <article>
+                <i data-lucide="brain-circuit"></i>
+                <p>Random Forest Regression</p>
+                <strong id="total">20</strong>
+                <p>Synthetic training observations</p>
+            </article>
+
+        </div>
+
+        <article>
+            <h2>Prediction history</h2>
+            <canvas id="voltageChart"></canvas>
+        </article>
+
+        <article>
+            <h2>Environmental insights</h2>
+            <p id="recommendation">Waiting for readings</p>
+            <p>Predictions are not measured voltage. Experimental validation is pending.</p>
+        </article>
+
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics" class="page workspace" hidden>
+
+        <small>03 / ANALYTICS</small>
+        <h1>Patterns in nature.</h1>
+        <p>Synthetic reference dataset.</p>
+
+        <div class="grid">
+
+            <article class="feature">
+                <i data-lucide="trending-up"></i>
+                <p>Maximum voltage</p>
+                <strong id="maximum">—</strong>
+            </article>
+
+            <article>
+                <i data-lucide="trending-down"></i>
+                <p>Minimum voltage</p>
+                <strong id="minimum">—</strong>
+            </article>
+
+            <article>
+                <i data-lucide="activity"></i>
+                <p>Average voltage</p>
+                <strong id="average">—</strong>
+            </article>
+
+        </div>
+
+        <h2>Highest voltage conditions</h2>
+
+        <div class="grid">
+
+            <article>
+                <i data-lucide="thermometer"></i>
+                <p>Temperature</p>
+                <strong id="best-temperature">—</strong>
+            </article>
+
+            <article>
+                <i data-lucide="droplets"></i>
+                <p>Humidity</p>
+                <strong id="best-humidity">—</strong>
+            </article>
+
+            <article>
+                <i data-lucide="sprout"></i>
+                <p>Soil moisture</p>
+                <strong id="best-soil">—</strong>
+            </article>
+
+        </div>
+
+        <p id="best"></p>
+
+    </section>
+
+    <!-- SIMULATION LAB -->
+
+    {% include 'lab.html' %}
+
+    <!-- ARCHIVE -->
+
+    <section id="archive" class="page workspace" hidden>
+
+        <small>04 / DATA ARCHIVE</small>
+        <h1>Every observation matters.</h1>
+
+        <article>
+
+            <h2>Live prediction history</h2>
+            <a class="pill dark" href="/download/history">Download CSV ↓</a>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Temp °C</th>
+                            <th>Humidity %</th>
+                            <th>Soil %</th>
+                            <th>Predicted V</th>
+                        </tr>
+                    </thead>
+                    <tbody id="live-table"></tbody>
+                </table>
+            </div>
+
+        </article>
+
+        <article>
+
+            <h2>Training dataset</h2>
+            <p>Synthetic reference observations</p>
+            <a class="pill dark" href="/download">Download CSV ↓</a>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Temp °C</th>
+                            <th>Humidity %</th>
+                            <th>Soil %</th>
+                            <th>Voltage V</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataset-table"></tbody>
+                </table>
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="{{ url_for('static',filename='script.js') }}"></script>
+<script src="{{ url_for('static',filename='lab.js') }}"></script>
+
+</body>
+</html>
